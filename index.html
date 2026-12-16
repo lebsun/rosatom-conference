@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отраслевая конференция по закупкам, МТО и управлению качеством — 17–18 декабря 2026</title>
+<style>
+  :root {
+    --blue-deep: #0b2a4a;
+    --blue-main: #123f6e;
+    --blue-accent: #1f6fb2;
+    --blue-light: #e8f0f8;
+    --gray-light: #f4f6f8;
+    --gray-mid: #d9dee5;
+    --gray-text: #5a6675;
+    --white: #ffffff;
+    --shadow: 0 4px 18px rgba(11, 42, 74, 0.12);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    background: var(--gray-light);
+    color: var(--blue-deep);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HEADER ===== */
+  header.hero {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-main) 60%, var(--blue-accent) 100%);
+    color: var(--white);
+    padding: 28px 18px 34px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  header.hero::before {
+    content: ""; position: absolute; left: -60px; bottom: -90px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  header.hero h1 {
+    font-size: clamp(20px, 4.4vw, 34px);
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 900px;
+    margin: 0 auto 14px;
+    position: relative; z-index: 1;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    position: relative; z-index: 1;
+  }
+  .hero-meta span {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 500;
+  }
+  .hero-meta svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+  .hero-actions {
+    position: absolute;
+    right: 18px; top: 18px;
+    z-index: 5;
+    display: flex; gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .hero-action-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.45);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700; font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-action-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+  .hero-action-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ===== NAV ===== */
+  nav.top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(11,42,74,0.08);
+    display: flex; justify-content: center; gap: 6px;
+    padding: 10px 12px; flex-wrap: wrap;
+  }
+  nav.top-nav button.nav-link {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--blue-main);
+    font-weight: 600; font-size: 14px;
+    padding: 9px 18px; border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    font-family: inherit;
+  }
+  nav.top-nav button.nav-link:hover { background: var(--blue-light); border-color: var(--gray-mid); }
+  nav.top-nav button.nav-link.active { background: var(--blue-main); color: var(--white); border-color: var(--blue-main); }
+
+  /* ===== LAYOUT ===== */
+  main { max-width: 1080px; margin: 0 auto; padding: 22px 14px 70px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: clamp(18px, 3.2vw, 24px); font-weight: 700;
+    color: var(--blue-deep); margin-bottom: 16px; padding-left: 4px;
+  }
+  .section-title::before {
+    content: ""; width: 6px; height: 28px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--blue-accent), var(--blue-deep));
+    flex-shrink: 0;
+  }
+
+  /* ===== DAY TABS ===== */
+  .day-tabs { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .day-tab {
+    flex: 1 1 200px;
+    background: var(--blue-deep);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .day-tab .dt-title { display: block; font-size: 18px; font-weight: 800; letter-spacing: 0.03em; }
+  .day-tab .dt-date { display: block; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); margin-top: 4px; }
+  .day-tab:hover { background: var(--blue-main); transform: translateY(-2px); }
+  .day-tab.active { background: var(--blue-accent); }
+  .day-tab.active:hover { background: var(--blue-accent); transform: none; }
+
+  /* ===== DAY SECTIONS ===== */
+  .day-section { scroll-margin-top: 80px; margin-bottom: 30px; }
+  .day-section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .day-section-head .pill {
+    background: var(--blue-deep); color: var(--white);
+    font-weight: 800; font-size: 14px;
+    padding: 6px 16px; border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .day-section-head .date {
+    font-size: 15px; font-weight: 600; color: var(--blue-main);
+    border-bottom: 2px dashed var(--blue-accent);
+    padding-bottom: 2px;
+  }
+
+  /* ===== TIMELINE CARD ===== */
+  .tl-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-mid);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .tl-card .tl-time {
+    background: var(--blue-light);
+    color: var(--blue-deep);
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    border-right: 1px solid var(--gray-mid);
+    line-height: 1.3;
+  }
+  .tl-card .tl-content { padding: 13px 16px; }
+  .tl-card .tl-content h3 { font-size: 15px; font-weight: 700; color: var(--blue-deep); margin-bottom: 4px; }
+  .tl-card .tl-content .speaker { font-size: 14px; font-weight: 600; color: var(--blue-accent); margin-bottom: 3px; }
+  .tl-card .tl-content .position { font-size: 13px; color: var(--gray-text); margin-bottom: 5px; }
+  .tl-card .tl-content .topic {
+    font-size: 13.5px; color: var(--blue-deep);
+    background: var(--gray-light);
+    border-left: 3px solid var(--blue-accent);
+    padding: 7px 11px; border-radius: 6px;
+    margin-top: 6px;
+  }
+  .tl-card .tl-content .topic strong { color: var(--blue-main); }
+
+  .tl-card.is-break .tl-time { background: #fdf3e3; color: #9a6400; }
+  .tl-card.is-break .tl-content h3 { color: #9a6400; margin-bottom: 0; }
+
+  /* ===== ACCORDION ===== */
+  .acc-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 2px solid var(--blue-accent);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .acc-head {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 120px 1fr 44px;
+    align-items: stretch;
+    background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-accent) 100%);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: filter 0.15s;
+  }
+  .acc-head:hover { filter: brightness(1.08); }
+  .acc-head:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: -2px; }
+
+  .acc-head .acc-time {
+    background: rgba(255,255,255,0.18);
+    color: var(--white);
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    line-height: 1.3;
+  }
+  .acc-head .acc-title {
+    padding: 13px 16px;
+    font-size: 15px; font-weight: 700;
+    color: var(--white);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .acc-head .acc-title small {
+    display: block;
+    font-weight: 500; font-size: 12.5px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 2px;
+  }
+  .acc-head .acc-arrow {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    transition: transform 0.25s;
+  }
+  .acc-head .acc-arrow svg { width: 20px; height: 20px; fill: currentColor; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body {
+    display: none;
+    padding: 10px 14px 14px;
+    border-top: 2px solid var(--blue-accent);
+    background: #f2f7fc;
+  }
+  .acc-item.open .acc-body { display: block; }
+
+  /* ===== QR MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(11, 42, 74, 0.6);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(11,42,74,0.35);
+    max-width: 420px;
+    width: 100%;
+    padding: 26px 22px 22px;
+    text-align: center;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; right: 12px; top: 12px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gray-light);
+    color: var(--blue-main);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--gray-mid); }
+  .modal-box h3 { font-size: 18px; font-weight: 700; color: var(--blue-deep); margin-bottom: 6px; }
+  .modal-box p { font-size: 13.5px; color: var(--gray-text); margin-bottom: 16px; }
+
+  .qr-print-link { display: inline-block; text-decoration: none; cursor: pointer; transition: transform 0.15s; }
+  .qr-print-link:hover { transform: scale(1.02); }
+  .qr-print-frame {
+    display: inline-block;
+    background: var(--white);
+    border: 2px solid var(--blue-deep);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .qr-print-link:hover .qr-print-frame { border-color: var(--blue-accent); box-shadow: 0 6px 22px rgba(31, 111, 178, 0.25); }
+  .qr-print-frame canvas { display: block; width: 230px; height: 230px; }
+  .qr-print-caption { font-size: 14px; font-weight: 700; color: var(--blue-deep); }
+  .qr-print-sub {
+    display: block;
+    font-size: 12.5px;
+    color: var(--blue-accent);
+    margin-top: 3px;
+    word-break: break-all;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .qr-print-sub:hover { color: var(--blue-main); }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: none; cursor: pointer;
+    font-family: inherit;
+    font-weight: 700; font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--blue-main); color: var(--white); }
+  .btn-primary:hover { background: var(--blue-accent); }
+  .btn-secondary { background: var(--gray-light); color: var(--blue-main); border: 1px solid var(--gray-mid); }
+  .btn-secondary:hover { background: var(--gray-mid); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* placeholder cards */
+  .qr-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-mid);
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    align-items: center;
+  }
+  .qr-box {
+    width: 200px; height: 200px;
+    border: 2px dashed var(--blue-accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: var(--blue-light);
+    color: var(--blue-main);
+    font-size: 13px; font-weight: 600;
+    padding: 10px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .qr-box.qr-real {
+    border-style: solid;
+    background: #fff;
+    padding: 8px;
+  }
+  .qr-box.qr-real a { display: block; width: 100%; height: 100%; }
+  .qr-info { flex: 1; min-width: 220px; }
+  .qr-info h3 { font-size: 16px; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; }
+  .qr-info p { font-size: 13.5px; color: var(--gray-text); margin-bottom: 14px; line-height: 1.5; }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-main); color: var(--white);
+    text-decoration: none;
+    font-weight: 700; font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    transition: background 0.2s;
+    border: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-link:hover { background: var(--blue-accent); }
+  .btn-link svg { width: 16px; height: 16px; fill: currentColor; }
+  .btn-link.disabled { background: var(--gray-mid); color: var(--gray-text); cursor: not-allowed; pointer-events: none; }
+
+  /* ===== ORG INFO ===== */
+  .org-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .org-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-mid);
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .org-card .org-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .org-card .org-icon svg { width: 22px; height: 22px; fill: var(--blue-main); }
+  .org-card h3 {
+    font-size: 15px; font-weight: 700; color: var(--blue-deep);
+    margin-bottom: 6px;
+  }
+  .org-card p {
+    font-size: 13.5px; color: var(--gray-text);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .org-card p:last-child { margin-bottom: 0; }
+  .org-card a {
+    color: var(--blue-accent);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  .org-card a:hover { color: var(--blue-main); }
+  .org-card .meal-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  .org-card .meal-list li {
+    font-size: 13.5px;
+    color: var(--gray-text);
+    padding: 2px 0;
+    line-height: 1.5;
+  }
+  .org-card .meal-list li strong { color: var(--blue-deep); }
+  .org-card .placeholder-note {
+    font-size: 12.5px;
+    color: var(--blue-accent);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* ===== ONLINE BROADCAST ===== */
+  .broadcast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .broadcast-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-mid);
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .broadcast-card .bc-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .broadcast-card .bc-icon svg { width: 22px; height: 22px; fill: var(--blue-main); }
+  .broadcast-card h3 {
+    font-size: 15px; font-weight: 700; color: var(--blue-deep);
+    margin-bottom: 6px;
+  }
+  .broadcast-card .bc-id {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blue-main);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .broadcast-card p {
+    font-size: 13.5px; color: var(--gray-text);
+    line-height: 1.55;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+  .broadcast-card p:last-child { margin-bottom: 0; }
+  .broadcast-card a {
+    color: var(--blue-accent);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  .broadcast-card a:hover { color: var(--blue-main); }
+  .broadcast-card .bc-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-main); color: var(--white);
+    text-decoration: none;
+    font-weight: 700; font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-top: 6px;
+    transition: background 0.2s;
+  }
+  .broadcast-card .bc-btn:hover { background: var(--blue-accent); }
+  .broadcast-card .bc-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--blue-deep);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 13px;
+  }
+  footer strong { color: var(--white); }
+
+  /* ===== BACK TO TOP ===== */
+  .to-top {
+    position: fixed; right: 16px; bottom: 16px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--blue-main); color: var(--white);
+    border: none; box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 60;
+  }
+  .to-top.visible { opacity: 1; pointer-events: auto; }
+  .to-top:hover { transform: translateY(-3px); }
+  .to-top svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 620px) {
+    .hero-actions { position: static; margin-bottom: 12px; justify-content: center; }
+    .tl-card, .acc-head { grid-template-columns: 1fr; }
+    .tl-card .tl-time, .acc-head .acc-time {
+      border-right: none;
+      border-bottom: 1px solid var(--gray-mid);
+      justify-content: flex-start;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .acc-head .acc-time { border-bottom: 1px solid rgba(255,255,255,0.25); }
+    .acc-head .acc-arrow { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+    .acc-item.open .acc-arrow { transform: translateY(-50%) rotate(180deg); }
+    .acc-head { position: relative; }
+    .acc-head .acc-title { padding-right: 40px; }
+    .day-tab .dt-title { font-size: 16px; }
+    .qr-card { flex-direction: column; text-align: center; }
+    .qr-info { min-width: 0; }
+    .qr-print-frame canvas { width: 210px; height: 210px; }
+    nav.top-nav button.nav-link { font-size: 13px; padding: 8px 12px; }
+    .org-card, .broadcast-card { flex-direction: column; align-items: center; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* ===================================================================
+     РЕЖИМ ПЕЧАТИ / СОХРАНЕНИЯ В PDF
+     =================================================================== */
+  #printDocument { display: none; }
+
+  body.pdf-mode > *:not(#printDocument) { display: none !important; }
+  body.pdf-mode #printDocument { display: block !important; }
+
+  #printDocument {
+    background: #fff;
+    color: #0b2a4a;
+    padding: 22px 26px;
+    max-width: 820px;
+    margin: 0 auto;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  #printDocument .pd-header {
+    text-align: center;
+    border-bottom: 3px solid #123f6e;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  #printDocument .pd-org {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1f6fb2;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  #printDocument .pd-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0b2a4a;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  #printDocument .pd-meta {
+    font-size: 12px;
+    color: #5a6675;
+    font-weight: 600;
+  }
+  #printDocument .pd-meta span { margin: 0 8px; }
+  #printDocument .pd-day {
+    margin-top: 16px;
+    page-break-inside: avoid;
+  }
+  #printDocument .pd-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 2px solid #1f6fb2;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+  #printDocument .pd-day-head .pd-pill {
+    background: #0b2a4a;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  #printDocument .pd-day-head .pd-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: #123f6e;
+  }
+  #printDocument .pd-block-title {
+    background: #123f6e;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 10px 0 8px;
+  }
+  #printDocument .pd-block-title.is-break {
+    background: #fdf3e3;
+    color: #9a6400;
+  }
+  #printDocument table.pd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+  }
+  #printDocument table.pd-table th,
+  #printDocument table.pd-table td {
+    border: 1px solid #d9dee5;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  #printDocument table.pd-table th {
+    background: #e8f0f8;
+    color: #0b2a4a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #printDocument table.pd-table td.td-time {
+    width: 105px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: #0b2a4a;
+    background: #f4f6f8;
+  }
+  #printDocument table.pd-table tr.is-break td {
+    background: #fdf3e3;
+    color: #9a6400;
+    font-weight: 700;
+  }
+  #printDocument .pd-sp-name {
+    font-weight: 700;
+    color: #123f6e;
+    font-size: 12.5px;
+  }
+  #printDocument .pd-sp-pos {
+    color: #5a6675;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  #printDocument .pd-sp-topic {
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: #f4f6f8;
+    border-left: 3px solid #1f6fb2;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: #0b2a4a;
+  }
+  #printDocument .pd-orginfo {
+    margin-top: 18px;
+    border-top: 2px solid #123f6e;
+    padding-top: 12px;
+  }
+  #printDocument .pd-orginfo h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0b2a4a;
+    margin-bottom: 8px;
+  }
+  #printDocument .pd-orginfo table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #printDocument .pd-orginfo td {
+    padding: 4px 6px;
+    vertical-align: top;
+    font-size: 12px;
+    border-bottom: 1px solid #d9dee5;
+  }
+  #printDocument .pd-orginfo td:first-child {
+    width: 210px;
+    font-weight: 700;
+    color: #123f6e;
+  }
+  #printDocument .pd-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #d9dee5;
+    text-align: center;
+    color: #5a6675;
+    font-size: 10.5px;
+  }
+  #printDocument .pd-back-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #123f6e; color: #fff;
+    border: none; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 13px;
+    padding: 9px 16px; border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  #printDocument .pd-back-btn:hover { background: #1f6fb2; }
+
+  /* ===== PRINT ===== */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; }
+    body.pdf-mode > *:not(#printDocument) { display: none !important; }
+    body:not(.pdf-mode) > *:not(.modal-overlay) { display: none !important; }
+    body:not(.pdf-mode) .modal-overlay { display: flex !important; position: static; background: #fff; padding: 0; }
+    body:not(.pdf-mode) .modal-box { box-shadow: none; padding: 0; max-width: none; }
+    body:not(.pdf-mode) .modal-close,
+    body:not(.pdf-mode) .modal-actions { display: none !important; }
+    body:not(.pdf-mode) .qr-print-frame { border: 3px solid #000; padding: 18px; }
+    body:not(.pdf-mode) .qr-print-frame canvas { width: 340px; height: 340px; }
+
+    #printDocument { padding: 0; max-width: none; }
+    #printDocument .pd-back-btn { display: none !important; }
+    #printDocument .pd-day { page-break-inside: auto; }
+    #printDocument .pd-block-title { page-break-after: avoid; }
+    #printDocument table.pd-table tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="hero-actions">
+    <button class="hero-action-btn" id="openQrBtn" type="button" aria-label="Показать QR-код">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 2h2v3h-2v-3zm3 3h3v3h-3v-3zm-3 3h2v2h-2v-2z"/></svg>
+      QR-код
+    </button>
+    <button class="hero-action-btn" id="pdfBtn" type="button" aria-label="Версия для печати / PDF">
+      <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+      PDF / Печать
+    </button>
+  </div>
+  <div class="hero-badge">Государственная корпорация «Росатом»</div>
+  <h1>Отраслевая конференция по закупкам, материально-техническому обеспечению и управлению качеством</h1>
+  <div class="hero-meta">
+    <span>
+      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+      17–18 декабря 2026
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Hilton Garden Inn Новая Рига
+    </span>
+  </div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav class="top-nav" aria-label="Навигация">
+  <button class="nav-link active" data-tab="tab-program">Программа</button>
+  <button class="nav-link" data-tab="tab-questions">Ссылка для вопросов</button>
+  <button class="nav-link" data-tab="tab-orginfo">Организационная информация</button>
+  <button class="nav-link" data-tab="tab-broadcast">Ссылка на онлайн трансляцию</button>
+  <button class="nav-link" data-tab="tab-testdrive">Регистрация на тест-драйв</button>
+</nav>
+
+<main>
+
+  <!-- ================= TAB: PROGRAM ================= -->
+  <div class="tab-panel active" id="tab-program">
+
+    <div class="section-title">Программа конференции</div>
+
+    <div class="day-tabs">
+      <button class="day-tab active" type="button" data-day="day1">
+        <span class="dt-title">День 1</span>
+        <span class="dt-date">17 декабря 2026</span>
+      </button>
+      <button class="day-tab" type="button" data-day="day2">
+        <span class="dt-title">День 2</span>
+        <span class="dt-date">18 декабря 2026</span>
+      </button>
+    </div>
+
+    <!-- ===== DAY 1 ===== -->
+    <div class="day-section" id="day1">
+      <div class="day-section-head">
+        <span class="pill">День 1</span>
+        <span class="date">17 декабря 2026 года</span>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">9.00 – 9.30</div>
+        <div class="tl-content"><h3>Регистрация участников</h3></div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">9.30 – 9.40</div>
+        <div class="tl-content"><h3>Открытие Конференции. Минута безопасности.</h3></div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">9.40 – 9.45</div>
+        <div class="tl-content">
+          <h3>Приветственное слово</h3>
+          <div class="speaker">Зимонас Роман Стасович</div>
+          <div class="position">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+        </div>
+      </div>
+
+      <div class="acc-item open" data-block="1">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-time">9.45 – 13.20</span>
+          <span class="acc-title">Блок 1. Выступления руководителей Госкорпорации «Росатом»<small>7 выступлений · кофе-брейк 11.20–11.55</small></span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span>
+        </button>
+        <div class="acc-body">
+
+          <div class="tl-card">
+            <div class="tl-time">9.45 – 10.10</div>
+            <div class="tl-content">
+              <div class="speaker">Мельченко Инна Алексеевна</div>
+              <div class="position">Директор департамента методологии и организации закупок Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Итоги по достижению показателей по оптимизации функции и ключевых показателей эффективности за 2026 год</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">10.10 – 10.30</div>
+            <div class="tl-content">
+              <div class="speaker">Титова Елена Сергеевна</div>
+              <div class="position">Начальник управления по материально-техническому обеспечению Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Итоги и результаты 2026 года</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">10.30 – 11.00</div>
+            <div class="tl-content">
+              <div class="speaker">Летчфорд Леонид Николаевич</div>
+              <div class="position">Начальник управления качеством Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Результаты деятельности по управлению качеством в 2026 году</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">11.00 – 11.20</div>
+            <div class="tl-content">
+              <div class="speaker">Алексеева Юлия Борисовна</div>
+              <div class="position">Начальник отдела информационного обеспечения закупок департамента методологии и организации закупок Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Цифровое развитие</div>
+            </div>
+          </div>
+
+          <div class="tl-card is-break">
+            <div class="tl-time">11.20 – 11.55</div>
+            <div class="tl-content"><h3>Кофе-брейк</h3></div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">11.55 – 12.15</div>
+            <div class="tl-content">
+              <div class="speaker">Стенина Анна Ильинична</div>
+              <div class="position">Генеральный директор АО «Атомкомплект»</div>
+              <div class="topic"><strong>Тема:</strong> Развитие цифрового решения БРИФ</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">12.15 – 12.35</div>
+            <div class="tl-content">
+              <div class="speaker">Бешко Андрей Олегович</div>
+              <div class="position">Заместитель директора департамента — руководитель программ по развитию кадрового потенциала новых бизнесов Департамента кадровой политики Госкорпорации «Росатом»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">12.35 – 12.55</div>
+            <div class="tl-content">
+              <div class="speaker">Помчалова Елена Валентиновна</div>
+              <div class="position">Директор департамента экономического анализа и управления операционной эффективностью Госкорпорации «Росатом»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">12.55 – 13.20</div>
+            <div class="tl-content">
+              <div class="speaker">Зимонас Роман Стасович</div>
+              <div class="position">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Итоги системы закупок и МТО атомной отрасли, актуальные вызовы и планы на перспективу до 2030 года</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tl-card is-break">
+        <div class="tl-time">13.20 – 14.25</div>
+        <div class="tl-content"><h3>Обед</h3></div>
+      </div>
+
+      <div class="acc-item open" data-block="2">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-time">14.25 – 15.15</span>
+          <span class="acc-title">Блок 2. Контроль<small>2 выступления</small></span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span>
+        </button>
+        <div class="acc-body">
+
+          <div class="tl-card">
+            <div class="tl-time">14.25 – 14.50</div>
+            <div class="tl-content">
+              <div class="speaker">Гонсо Герман Владимирович</div>
+              <div class="position">Председатель Центрального арбитражного комитета Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Контроль конкурентной политики</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">14.50 – 15.15</div>
+            <div class="tl-content">
+              <div class="speaker">Степанов Олег Валериевич</div>
+              <div class="position">Начальник информационно-аналитического отдела Департамента защиты активов Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Отдельные вопросы противодействия коррупционным и иным правонарушениям в сфере закупочной деятельности, МТО, обеспечения качества</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="acc-item open" data-block="3">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-time">15.15 – 17.25</span>
+          <span class="acc-title">Блок 3. Дивизионы<small>10 выступлений · кофе-брейк 15.45–16.15</small></span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span>
+        </button>
+        <div class="acc-body">
+
+          <div class="tl-card">
+            <div class="tl-time">15.15 – 15.25</div>
+            <div class="tl-content">
+              <div class="speaker">Серветник Владимир Алексеевич</div>
+              <div class="position">Заместитель Генерального директора — директор по закупкам и материально-техническому обеспечению АО «Концерн Росэнергоатом»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">15.25 – 15.35</div>
+            <div class="tl-content">
+              <div class="speaker">Тюкаев Дмитрий Алексеевич</div>
+              <div class="position">Вице-президент по закупкам и поставкам АО «Атомстройэкспорт»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">15.35 – 15.45</div>
+            <div class="tl-content">
+              <div class="speaker">Слостин Роман Станиславович</div>
+              <div class="position">Директор департамента закупок и МТО ООО «Росатом Машиностроение»</div>
+            </div>
+          </div>
+
+          <div class="tl-card is-break">
+            <div class="tl-time">15.45 – 16.15</div>
+            <div class="tl-content"><h3>Кофе-брейк</h3></div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">16.15 – 16.25</div>
+            <div class="tl-content">
+              <div class="speaker">Пермяков Роман Александрович</div>
+              <div class="position">Директор департамента по материально-техническому обеспечению АО «ТВЭЛ»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">16.25 – 16.35</div>
+            <div class="tl-content">
+              <div class="speaker">Меренов Сергей Владимирович</div>
+              <div class="position">Директор по закупкам и логистике АО «Росатом Автоматизированные системы управления»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">16.35 – 16.45</div>
+            <div class="tl-content">
+              <div class="speaker">Ермаков Михаил Алексеевич</div>
+              <div class="position">Руководитель направления по управлению закупками, МТО и качеством по вопросам СМП и Арктики, Арктической дирекции Госкорпорации «Росатом»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">16.45 – 16.55</div>
+            <div class="tl-content">
+              <div class="speaker">Захаренко Вадим Николаевич</div>
+              <div class="position">Директор по закупкам и МТО АО «Росатом Недра»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">16.55 – 17.05</div>
+            <div class="tl-content">
+              <div class="speaker">Ефимушкин Сергей Иванович</div>
+              <div class="position">Начальник управления закупочных процедур АО «Росатом Наука»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">17.05 – 17.15</div>
+            <div class="tl-content">
+              <div class="speaker">Томильцев Владимир Александрович</div>
+              <div class="position">Заместитель генерального директора по закупкам, материально-техническому обеспечению и качеству АО «Росатом Инфраструктурные решения»</div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-time">17.15 – 17.25</div>
+            <div class="tl-content">
+              <div class="speaker">Смирнова Анна Ильинична</div>
+              <div class="position">Директор департамента по закупкам, МТО и контракта ООО «Росатом Технологии Сооружения»</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="acc-item open" data-block="finish">
+        <button class="acc-head" type="button" aria-expanded="true">
+          <span class="acc-time">17.25 – 17.30</span>
+          <span class="acc-title">Завершение работы<small>Подведение итогов первого дня</small></span>
+          <span class="acc-arrow"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <div class="tl-card">
+            <div class="tl-time">17.25 – 17.30</div>
+            <div class="tl-content">
+              <div class="speaker">Зимонас Роман Стасович</div>
+              <div class="position">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+              <div class="topic"><strong>Тема:</strong> Подведение итогов первого дня</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-card is-break">
+        <div class="tl-time">19.00 – 21.00</div>
+        <div class="tl-content"><h3>Ужин</h3></div>
+      </div>
+
+    </div>
+
+    <!-- ===== DAY 2 ===== -->
+    <div class="day-section" id="day2">
+      <div class="day-section-head">
+        <span class="pill">День 2</span>
+        <span class="date">18 декабря 2026 года</span>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">09.30 – 11.00</div>
+        <div class="tl-content"><h3>Работа в группах</h3></div>
+      </div>
+
+      <div class="tl-card is-break">
+        <div class="tl-time">11.00 – 11.20</div>
+        <div class="tl-content"><h3>Кофе-брейк</h3></div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">11.20 – 13.00</div>
+        <div class="tl-content"><h3>Доклады групп, подведение итогов</h3></div>
+      </div>
+
+      <div class="tl-card is-break">
+        <div class="tl-time">13.00 – 15.00</div>
+        <div class="tl-content"><h3>Тест-драйв автомобиля Атом, обед</h3></div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-time">15.00</div>
+        <div class="tl-content"><h3>Отъезд участников</h3></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= TAB: QUESTIONS ================= -->
+  <div class="tab-panel" id="tab-questions">
+    <div class="section-title">Ссылка для вопросов</div>
+    <div class="qr-card">
+      <div class="qr-box" id="qrQuestions">
+        QR-код<br>для вопросов<br>(будет добавлен)
+      </div>
+      <div class="qr-info">
+        <h3>Задайте вопрос спикеру</h3>
+        <p>Отсканируйте QR-код камерой смартфона или перейдите по ссылке, чтобы задать вопрос во время конференции.</p>
+        <a class="btn-link disabled" id="linkQuestions" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+          Перейти к сервису вопросов
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB: ORG INFO ================= -->
+  <div class="tab-panel" id="tab-orginfo">
+    <div class="section-title">Организационная информация</div>
+
+    <div class="org-grid">
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <h3>Как добраться на автомобиле</h3>
+          <p>143522, Московская область, город Истра,<br>Территория «Нью Рига Резорт», строение 1</p>
+          <p>Координаты: 55.888092, 36.722699</p>
+          <p>
+            <a href="https://yandex.ru/maps/?ll=36.722699%2C55.888092&z=16" target="_blank" rel="noopener">
+              Открыть на Яндекс.Картах
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+        </div>
+        <div>
+          <h3>Размещение и питание</h3>
+          <p><strong>Заезд в отель:</strong> 15:00</p>
+          <p><strong>Выезд из отеля:</strong> 12:00</p>
+          <ul class="meal-list">
+            <li><strong>Завтрак:</strong> 06:00 – 10:00</li>
+            <li><strong>Обед:</strong> 13:00 – 15:00</li>
+            <li><strong>Ужин:</strong> 19:00 – 21:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4zm-2 6V6a2 2 0 1 1 4 0v2h-4z"/></svg>
+        </div>
+        <div>
+          <h3>Дресс-код</h3>
+          <p>Бизнес-кэжуал</p>
+        </div>
+      </div>
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+        <div>
+          <h3>Wi-Fi</h3>
+          <p><strong>Сеть:</strong> <span class="placeholder-note">—</span></p>
+          <p><strong>Пароль:</strong> <span class="placeholder-note">—</span></p>
+          <p class="placeholder-note">Данные будут добавлены позже</p>
+        </div>
+      </div>
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div>
+          <h3>Контакты организаторов</h3>
+          <p><strong>Демина Татьяна Алексеевна:</strong> <a href="tel:+79689519671">+7 968 951-96-71</a></p>
+          <p><strong>Егорова Александра Сергеевна:</strong> <a href="tel:+79168313969">+7 916 831-39-69</a></p>
+        </div>
+      </div>
+
+      <div class="org-card">
+        <div class="org-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>
+        </div>
+        <div>
+          <h3>Трансфер</h3>
+          <p><strong>16.12.2026 в 17:00</strong> — остановка перед главным входом, ул. Большая Ордынка, 24</p>
+          <p><strong>18.12.2026 в 15:00</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TAB: BROADCAST ================= -->
+  <div class="tab-panel" id="tab-broadcast">
+    <div class="section-title">Ссылка на онлайн трансляцию</div>
+
+    <div class="broadcast-grid">
+
+      <div class="broadcast-card">
+        <div class="bc-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div>
+          <h3>ID мероприятия для подключения</h3>
+          <div class="bc-id">410-83</div>
+          <p>Используйте этот ID при подключении к трансляции.</p>
+        </div>
+      </div>
+
+      <div class="broadcast-card">
+        <div class="bc-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+        </div>
+        <div>
+          <h3>Сайт для входа</h3>
+          <p><a href="https://ivavks.rosatom.ru/#login_by_id" target="_blank" rel="noopener">https://ivavks.rosatom.ru/#login_by_id</a></p>
+          <a class="bc-btn" href="https://ivavks.rosatom.ru/#login_by_id" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            Перейти на сайт входа
+          </a>
+        </div>
+      </div>
+
+      <div class="broadcast-card">
+        <div class="bc-icon">
+          <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+        </div>
+        <div>
+          <h3>Гостевая ссылка для подключения</h3>
+          <p><a href="https://ivavks.rosatom.ru/#join:t1e6f4bc6-52c4-425b-8579-835e54be7667" target="_blank" rel="noopener">https://ivavks.rosatom.ru/#join:t1e6f4bc6-52c4-425b-8579-835e54be7667</a></p>
+          <a class="bc-btn" href="https://ivavks.rosatom.ru/#join:t1e6f4bc6-52c4-425b-8579-835e54be7667" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            Подключиться по гостевой ссылке
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TAB: TEST DRIVE ================= -->
+  <div class="tab-panel" id="tab-testdrive">
+    <div class="section-title">Регистрация на тест-драйв</div>
+    <div class="qr-card">
+      <div class="qr-box qr-real" id="qrTestdrive">
+        <a href="https://gls.rosatom.ru/a/vote/6cet" target="_blank" rel="noopener" title="Регистрация на тест-драйв">
+          <img src="qr-testdrive.png" alt="QR-код для регистрации на тест-драйв">
+        </a>
+      </div>
+      <div class="qr-info">
+        <h3>Запишитесь на тест-драйв</h3>
+        <p>Отсканируйте QR-код камерой смартфона или перейдите по ссылке, чтобы зарегистрироваться на тест-драйв автомобиля «Атом».</p>
+        <a class="btn-link" id="linkTestdrive" href="https://gls.rosatom.ru/a/vote/6cet" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+          Перейти к регистрации
+        </a>
+        <p style="margin-top:10px; font-size:12.5px;">Ссылка: <a href="https://gls.rosatom.ru/a/vote/6cet" target="_blank" rel="noopener" style="color:var(--blue-accent); word-break:break-all;">https://gls.rosatom.ru/a/vote/6cet</a></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Отраслевая конференция по закупкам, МТО и управлению качеством</strong><br>
+  17–18 декабря 2026 · Hilton Garden Inn Новая Рига
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<!-- ===== СВОДНЫЙ ДОКУМЕНТ ДЛЯ ПЕЧАТИ / PDF ===== -->
+<div id="printDocument" aria-hidden="true">
+  <button class="pd-back-btn" type="button" id="pdBackBtn">← Вернуться на страницу</button>
+
+  <div class="pd-header">
+    <div class="pd-org">Государственная корпорация «Росатом»</div>
+    <div class="pd-title">Отраслевая конференция по закупкам, материально-техническому обеспечению и управлению качеством</div>
+    <div class="pd-meta">
+      <span>17–18 декабря 2026</span> · <span>Hilton Garden Inn Новая Рига</span>
+    </div>
+  </div>
+
+  <!-- ДЕНЬ 1 -->
+  <div class="pd-day">
+    <div class="pd-day-head">
+      <span class="pd-pill">День 1</span>
+      <span class="pd-date">17 декабря 2026 года</span>
+    </div>
+
+    <table class="pd-table">
+      <thead>
+        <tr><th style="width:105px;">Время</th><th>Мероприятие / спикер / тема</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="td-time">9.00 – 9.30</td><td>Регистрация участников</td></tr>
+        <tr><td class="td-time">9.30 – 9.40</td><td>Открытие Конференции. Минута безопасности.</td></tr>
+        <tr>
+          <td class="td-time">9.40 – 9.45</td>
+          <td>
+            <div class="pd-sp-name">Зимонас Роман Стасович</div>
+            <div class="pd-sp-pos">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Приветственное слово</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pd-block-title">Блок 1. Выступления руководителей Госкорпорации «Росатом»</div>
+    <table class="pd-table">
+      <tbody>
+        <tr>
+          <td class="td-time">9.45 – 10.10</td>
+          <td>
+            <div class="pd-sp-name">Мельченко Инна Алексеевна</div>
+            <div class="pd-sp-pos">Директор департамента методологии и организации закупок Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Итоги по достижению показателей по оптимизации функции и ключевых показателей эффективности за 2026 год</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">10.10 – 10.30</td>
+          <td>
+            <div class="pd-sp-name">Титова Елена Сергеевна</div>
+            <div class="pd-sp-pos">Начальник управления по материально-техническому обеспечению Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Итоги и результаты 2026 года</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">10.30 – 11.00</td>
+          <td>
+            <div class="pd-sp-name">Летчфорд Леонид Николаевич</div>
+            <div class="pd-sp-pos">Начальник управления качеством Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Результаты деятельности по управлению качеством в 2026 году</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">11.00 – 11.20</td>
+          <td>
+            <div class="pd-sp-name">Алексеева Юлия Борисовна</div>
+            <div class="pd-sp-pos">Начальник отдела информационного обеспечения закупок департамента методологии и организации закупок Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Цифровое развитие</div>
+          </td>
+        </tr>
+        <tr class="is-break"><td class="td-time">11.20 – 11.55</td><td>Кофе-брейк</td></tr>
+        <tr>
+          <td class="td-time">11.55 – 12.15</td>
+          <td>
+            <div class="pd-sp-name">Стенина Анна Ильинична</div>
+            <div class="pd-sp-pos">Генеральный директор АО «Атомкомплект»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Развитие цифрового решения БРИФ</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">12.15 – 12.35</td>
+          <td>
+            <div class="pd-sp-name">Бешко Андрей Олегович</div>
+            <div class="pd-sp-pos">Заместитель директора департамента — руководитель программ по развитию кадрового потенциала новых бизнесов Департамента кадровой политики Госкорпорации «Росатом»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">12.35 – 12.55</td>
+          <td>
+            <div class="pd-sp-name">Помчалова Елена Валентиновна</div>
+            <div class="pd-sp-pos">Директор департамента экономического анализа и управления операционной эффективностью Госкорпорации «Росатом»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">12.55 – 13.20</td>
+          <td>
+            <div class="pd-sp-name">Зимонас Роман Стасович</div>
+            <div class="pd-sp-pos">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Итоги системы закупок и МТО атомной отрасли, актуальные вызовы и планы на перспективу до 2030 года</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="pd-table">
+      <tbody>
+        <tr class="is-break"><td class="td-time">13.20 – 14.25</td><td>Обед</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pd-block-title">Блок 2. Контроль</div>
+    <table class="pd-table">
+      <tbody>
+        <tr>
+          <td class="td-time">14.25 – 14.50</td>
+          <td>
+            <div class="pd-sp-name">Гонсо Герман Владимирович</div>
+            <div class="pd-sp-pos">Председатель Центрального арбитражного комитета Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Контроль конкурентной политики</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">14.50 – 15.15</td>
+          <td>
+            <div class="pd-sp-name">Степанов Олег Валериевич</div>
+            <div class="pd-sp-pos">Начальник информационно-аналитического отдела Департамента защиты активов Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Отдельные вопросы противодействия коррупционным и иным правонарушениям в сфере закупочной деятельности, МТО, обеспечения качества</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pd-block-title">Блок 3. Дивизионы</div>
+    <table class="pd-table">
+      <tbody>
+        <tr>
+          <td class="td-time">15.15 – 15.25</td>
+          <td>
+            <div class="pd-sp-name">Серветник Владимир Алексеевич</div>
+            <div class="pd-sp-pos">Заместитель Генерального директора — директор по закупкам и материально-техническому обеспечению АО «Концерн Росэнергоатом»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">15.25 – 15.35</td>
+          <td>
+            <div class="pd-sp-name">Тюкаев Дмитрий Алексеевич</div>
+            <div class="pd-sp-pos">Вице-президент по закупкам и поставкам АО «Атомстройэкспорт»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">15.35 – 15.45</td>
+          <td>
+            <div class="pd-sp-name">Слостин Роман Станиславович</div>
+            <div class="pd-sp-pos">Директор департамента закупок и МТО ООО «Росатом Машиностроение»</div>
+          </td>
+        </tr>
+        <tr class="is-break"><td class="td-time">15.45 – 16.15</td><td>Кофе-брейк</td></tr>
+        <tr>
+          <td class="td-time">16.15 – 16.25</td>
+          <td>
+            <div class="pd-sp-name">Пермяков Роман Александрович</div>
+            <div class="pd-sp-pos">Директор департамента по материально-техническому обеспечению АО «ТВЭЛ»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">16.25 – 16.35</td>
+          <td>
+            <div class="pd-sp-name">Меренов Сергей Владимирович</div>
+            <div class="pd-sp-pos">Директор по закупкам и логистике АО «Росатом Автоматизированные системы управления»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">16.35 – 16.45</td>
+          <td>
+            <div class="pd-sp-name">Ермаков Михаил Алексеевич</div>
+            <div class="pd-sp-pos">Руководитель направления по управлению закупками, МТО и качеством по вопросам СМП и Арктики, Арктической дирекции Госкорпорации «Росатом»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">16.45 – 16.55</td>
+          <td>
+            <div class="pd-sp-name">Захаренко Вадим Николаевич</div>
+            <div class="pd-sp-pos">Директор по закупкам и МТО АО «Росатом Недра»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">16.55 – 17.05</td>
+          <td>
+            <div class="pd-sp-name">Ефимушкин Сергей Иванович</div>
+            <div class="pd-sp-pos">Начальник управления закупочных процедур АО «Росатом Наука»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">17.05 – 17.15</td>
+          <td>
+            <div class="pd-sp-name">Томильцев Владимир Александрович</div>
+            <div class="pd-sp-pos">Заместитель генерального директора по закупкам, материально-техническому обеспечению и качеству АО «Росатом Инфраструктурные решения»</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">17.15 – 17.25</td>
+          <td>
+            <div class="pd-sp-name">Смирнова Анна Ильинична</div>
+            <div class="pd-sp-pos">Директор департамента по закупкам, МТО и контракта ООО «Росатом Технологии Сооружения»</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pd-block-title">Завершение работы</div>
+    <table class="pd-table">
+      <tbody>
+        <tr>
+          <td class="td-time">17.25 – 17.30</td>
+          <td>
+            <div class="pd-sp-name">Зимонас Роман Стасович</div>
+            <div class="pd-sp-pos">Директор по закупкам, материально-техническому обеспечению и управлению качеством Госкорпорации «Росатом»</div>
+            <div class="pd-sp-topic"><strong>Тема:</strong> Подведение итогов первого дня</div>
+          </td>
+        </tr>
+        <tr class="is-break"><td class="td-time">19.00 – 21.00</td><td>Ужин</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ДЕНЬ 2 -->
+  <div class="pd-day">
+    <div class="pd-day-head">
+      <span class="pd-pill">День 2</span>
+      <span class="pd-date">18 декабря 2026 года</span>
+    </div>
+
+    <table class="pd-table">
+      <thead>
+        <tr><th style="width:105px;">Время</th><th>Мероприятие</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="td-time">09.30 – 11.00</td><td>Работа в группах</td></tr>
+        <tr class="is-break"><td class="td-time">11.00 – 11.20</td><td>Кофе-брейк</td></tr>
+        <tr><td class="td-time">11.20 – 13.00</td><td>Доклады групп, подведение итогов</td></tr>
+        <tr class="is-break"><td class="td-time">13.00 – 15.00</td><td>Тест-драйв автомобиля Атом, обед</td></tr>
+        <tr><td class="td-time">15.00</td><td>Отъезд участников</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ОРГИНФОРМАЦИЯ -->
+  <div class="pd-orginfo">
+    <h3>Организационная информация</h3>
+    <table>
+      <tr>
+        <td>Как добраться на автомобиле</td>
+        <td>143522, Московская область, город Истра, Территория «Нью Рига Резорт», строение 1. Координаты: 55.888092, 36.722699</td>
+      </tr>
+      <tr>
+        <td>Размещение и питание</td>
+        <td>Заезд в отель: 15:00. Выезд из отеля: 12:00. Завтрак: 06:00–10:00. Обед: 13:00–15:00. Ужин: 19:00–21:00</td>
+      </tr>
+      <tr>
+        <td>Дресс-код</td>
+        <td>Бизнес-кэжуал</td>
+      </tr>
+      <tr>
+        <td>Wi-Fi</td>
+        <td>Сеть: — · Пароль: — (данные будут добавлены позже)</td>
+      </tr>
+      <tr>
+        <td>Контакты организаторов</td>
+        <td>Демина Татьяна Алексеевна: +7 968 951-96-71 · Егорова Александра Сергеевна: +7 916 831-39-69</td>
+      </tr>
+      <tr>
+        <td>Трансфер</td>
+        <td>16.12.2026 в 17:00 — остановка перед главным входом, ул. Большая Ордынка, 24 · 18.12.2026 в 15:00</td>
+      </tr>
+    </table>
+
+    <h3 style="margin-top:14px;">Ссылка на онлайн трансляцию</h3>
+    <table>
+      <tr>
+        <td>ID мероприятия для подключения</td>
+        <td>410-83</td>
+      </tr>
+      <tr>
+        <td>Сайт для входа</td>
+        <td>https://ivavks.rosatom.ru/#login_by_id</td>
+      </tr>
+      <tr>
+        <td>Гостевая ссылка для подключения</td>
+        <td>https://ivavks.rosatom.ru/#join:t1e6f4bc6-52c4-425b-8579-835e54be7667</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="pd-footer">
+    Программа актуальна на момент печати. Возможны изменения и дополнения.
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var QR_URL = window.location.href.split('#')[0].split('?')[0];
+
+  /* ===== TABS ===== */
+  var navLinks = document.querySelectorAll('nav.top-nav .nav-link');
+  var panels = document.querySelectorAll('.tab-panel');
+
+  function activateTab(tabId) {
+    navLinks.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('active', p.id === tabId);
+    });
+  }
+
+  navLinks.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activateTab(btn.getAttribute('data-tab'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ===== DAY TABS ===== */
+  var dayTabs = document.querySelectorAll('.day-tab');
+  var day1 = document.getElementById('day1');
+  var day2 = document.getElementById('day2');
+
+  dayTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-day');
+      dayTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      if (target === 'day2' && day2) {
+        day2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (day1) {
+        day1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ===== ACCORDION ===== */
+  document.querySelectorAll('.acc-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var item = head.parentElement;
+      var isOpen = item.classList.contains('open');
+      if (isOpen) {
+        item.classList.remove('open');
+        head.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ===== BACK TO TOP ===== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 400) toTop.classList.add('visible');
+    else toTop.classList.remove('visible');
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ===== QR MODAL ===== */
+  var qrModal = document.getElementById('qrModal');
+  var openQrBtn = document.getElementById('openQrBtn');
+  var closeQrBtn = document.getElementById('closeQrBtn');
+  var closeQrBtn2 = document.getElementById('closeQrBtn2');
+  var printQrBtn = document.getElementById('printQrBtn');
+
+  function openModal() {
+    qrModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    qrModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (openQrBtn) openQrBtn.addEventListener('click', openModal);
+  if (closeQrBtn) closeQrBtn.addEventListener('click', closeModal);
+  if (closeQrBtn2) closeQrBtn2.addEventListener('click', closeModal);
+  if (qrModal) {
+    qrModal.addEventListener('click', function (e) {
+      if (e.target === qrModal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && qrModal && qrModal.classList.contains('open')) closeModal();
+  });
+  if (printQrBtn) {
+    printQrBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  /* ===== PDF / PRINT MODE ===== */
+  var pdfBtn = document.getElementById('pdfBtn');
+  var pdBackBtn = document.getElementById('pdBackBtn');
+
+  function enterPdfMode() {
+    document.body.classList.add('pdf-mode');
+    window.scrollTo(0, 0);
+    setTimeout(function () { window.print(); }, 80);
+  }
+  function exitPdfMode() {
+    document.body.classList.remove('pdf-mode');
+  }
+
+  if (pdfBtn) pdfBtn.addEventListener('click', enterPdfMode);
+  if (pdBackBtn) pdBackBtn.addEventListener('click', exitPdfMode);
+
+  window.addEventListener('afterprint', function () {
+    if (document.body.classList.contains('pdf-mode')) {
+      exitPdfMode();
+    }
+  });
+
+  /* ===== ссылки QR ===== */
+  var qrClickable = document.getElementById('qrClickable');
+  var qrUrlLabel = document.getElementById('qrUrlLabel');
+  var openPageBtn = document.getElementById('openPageBtn');
+
+  if (qrClickable) qrClickable.setAttribute('href', QR_URL);
+  if (qrUrlLabel) {
+    qrUrlLabel.setAttribute('href', QR_URL);
+    qrUrlLabel.textContent = QR_URL;
+  }
+  if (openPageBtn) openPageBtn.setAttribute('href', QR_URL);
+
+  /* =========================================================
+     НАСТОЯЩИЙ ГЕНЕРАТОР QR-КОДА (byte mode, версия 3, ECC L)
+     ========================================================= */
+  function QRGenerator() {
+
+    var EXP = new Array(512);
+    var LOG = new Array(256);
+    (function initGF() {
+      var x = 1;
+      for (var i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return EXP[LOG[a] + LOG[b]];
+    }
+
+    function rsCompute(data, ecCount) {
+      var g = [1];
+      for (var i = 0; i < ecCount; i++) {
+        var ng = new Array(g.length + 1).fill(0);
+        for (var j = 0; j < g.length; j++) {
+          ng[j] ^= gfMul(g[j], 1);
+          ng[j + 1] ^= gfMul(g[j], EXP[i]);
+        }
+        g = ng;
+      }
+      var res = data.slice();
+      for (var k = 0; k < ecCount; k++) res.push(0);
+      for (var m = 0; m < data.length; m++) {
+        var factor = res[m];
+        if (factor !== 0) {
+          for (var n = 0; n < g.length; n++) {
+            res[m + n] ^= gfMul(g[n], factor);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    var VERSION = 3;
+    var SIZE = 17 + VERSION * 4;
+    var DATA_CODEWORDS = 55;
+    var EC_CODEWORDS = 15;
+
+    function BitBuffer() {
+      this.bits = [];
+      this.length = 0;
+    }
+    BitBuffer.prototype.put = function (num, len) {
+      for (var i = len - 1; i >= 0; i--) this.bits.push((num >>> i) & 1);
+      this.length += len;
+    };
+
+    function encodeData(text) {
+      var bb = new BitBuffer();
+      bb.put(0b0100, 4);
+      bb.put(text.length, 8);
+      for (var i = 0; i < text.length; i++) bb.put(text.charCodeAt(i), 8);
+      var totalDataBits = DATA_CODEWORDS * 8;
+      var termLen = Math.min(4, totalDataBits - bb.length);
+      if (termLen > 0) bb.put(0, termLen);
+      while (bb.length % 8 !== 0) { bb.bits.push(0); bb.length++; }
+      var bytes = [];
+      for (var b = 0; b < bb.length; b += 8) {
+        var val = 0;
+        for (var k = 0; k < 8; k++) val = (val << 1) | bb.bits[b + k];
+        bytes.push(val);
+      }
+      var padBytes = [0xEC, 0x11];
+      var p = 0;
+      while (bytes.length < DATA_CODEWORDS) { bytes.push(padBytes[p % 2]); p++; }
+      return bytes;
+    }
+
+    function buildCodewords(dataBytes) {
+      var ec = rsCompute(dataBytes, EC_CODEWORDS);
+      return dataBytes.concat(ec);
+    }
+
+    function newMatrix(size) {
+      var m = [];
+      for (var r = 0; r < size; r++) m.push(new Array(size).fill(null));
+      return m;
+    }
+
+    function placeFinder(m, row, col) {
+      for (var r = -1; r <= 7; r++) {
+        for (var c = -1; c <= 7; c++) {
+          var rr = row + r, cc = col + c;
+          if (rr < 0 || rr >= m.length || cc < 0 || cc >= m.length) continue;
+          var dark =
+            (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+            (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+            (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+          m[rr][cc] = dark ? 1 : 0;
+        }
+      }
+    }
+
+    function placeAlignment(m, cr, cc) {
+      for (var r = -2; r <= 2; r++) {
+        for (var c = -2; c <= 2; c++) {
+          var dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          m[cr + r][cc + c] = dark ? 1 : 0;
+        }
+      }
+    }
+
+    function placeTiming(m) {
+      for (var i = 8; i < m.length - 8; i++) {
+        if (m[6][i] === null) m[6][i] = (i % 2 === 0) ? 1 : 0;
+        if (m[i][6] === null) m[i][6] = (i % 2 === 0) ? 1 : 0;
+      }
+    }
+
+    function reserveFormat(m) {
+      for (var i = 0; i < 9; i++) {
+        if (m[8][i] === null) m[8][i] = 0;
+        if (m[i][8] === null) m[i][8] = 0;
+      }
+      for (var j = 0; j < 8; j++) {
+        if (m[8][m.length - 1 - j] === null) m[8][m.length - 1 - j] = 0;
+        if (m[m.length - 1 - j][8] === null) m[m.length - 1 - j][8] = 0;
+      }
+      m[m.length - 8][8] = 1;
+    }
+
+    function placeData(m, codewords) {
+      var bits = [];
+      for (var i = 0; i < codewords.length; i++) {
+        for (var b = 7; b >= 0; b--) bits.push((codewords[i] >> b) & 1);
+      }
+      var bitIndex = 0;
+      var upward = true;
+      for (var col = m.length - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (var i2 = 0; i2 < m.length; i2++) {
+          var row = upward ? (m.length - 1 - i2) : i2;
+          for (var c2 = 0; c2 < 2; c2++) {
+            var cc = col - c2;
+            if (m[row][cc] === null) {
+              m[row][cc] = bitIndex < bits.length ? bits[bitIndex] : 0;
+              bitIndex++;
+            }
+          }
+        }
+        upward = !upward;
+      }
+    }
+
+    function maskFn(maskId, r, c) {
+      switch (maskId) {
+        case 0: return (r + c) % 2 === 0;
+        case 1: return r % 2 === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+        case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+        case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      }
+      return false;
+    }
+
+    function isFunctionModule(r, c, size) {
+      if (r < 9 && c < 9) return true;
+      if (r < 9 && c >= size - 8) return true;
+      if (r >= size - 8 && c < 9) return true;
+      if (r === 6 || c === 6) return true;
+      if (Math.abs(r - 22) <= 2 && Math.abs(c - 22) <= 2) return true;
+      if (r === 8 || c === 8) return true;
+      return false;
+    }
+
+    function applyMask(m, maskId) {
+      var res = m.map(function (row) { return row.slice(); });
+      for (var r = 0; r < res.length; r++) {
+        for (var c = 0; c < res.length; c++) {
+          if (isFunctionModule(r, c, res.length)) continue;
+          if (maskFn(maskId, r, c)) res[r][c] ^= 1;
+        }
+      }
+      return res;
+    }
+
+    var FORMAT_EC_L = 0b01;
+    function formatBits(maskId) {
+      var data = (FORMAT_EC_L << 3) | maskId;
+      var d = data << 10;
+      for (var i = 4; i >= 0; i--) {
+        if (d & (1 << (i + 10))) d ^= (0x537 << i);
+      }
+      return ((data << 10) | d) ^ 0x5412;
+    }
+
+    function writeFormat(m, maskId) {
+      var bits = formatBits(maskId);
+      var size = m.length;
+      var coords1 = [
+        [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+        [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+      ];
+      var coords2 = [
+        [size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],
+        [8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]
+      ];
+      for (var i = 0; i < 15; i++) {
+        var bit = (bits >> (14 - i)) & 1;
+        if (coords1[i]) m[coords1[i][0]][coords1[i][1]] = bit;
+        if (coords2[i]) m[coords2[i][0]][coords2[i][1]] = bit;
+      }
+    }
+
+    function buildBaseMatrix() {
+      var m = newMatrix(SIZE);
+      placeFinder(m, 0, 0);
+      placeFinder(m, 0, SIZE - 7);
+      placeFinder(m, SIZE - 7, 0);
+      placeAlignment(m, 22, 22);
+      placeTiming(m);
+      reserveFormat(m);
+      return m;
+    }
+
+    function penalty(m) {
+      var score = 0;
+      var size = m.length;
+      for (var r = 0; r < size; r++) {
+        var runColor = -1, runLen = 0;
+        for (var c = 0; c < size; c++) {
+          var v = m[r][c];
+          if (v === runColor) runLen++;
+          else { if (runLen >= 5) score += (runLen - 2); runColor = v; runLen = 1; }
+        }
+        if (runLen >= 5) score += (runLen - 2);
+      }
+      for (var c2 = 0; c2 < size; c2++) {
+        var runColor2 = -1, runLen2 = 0;
+        for (var r2 = 0; r2 < size; r2++) {
+          var v2 = m[r2][c2];
+          if (v2 === runColor2) runLen2++;
+          else { if (runLen2 >= 5) score += (runLen2 - 2); runColor2 = v2; runLen2 = 1; }
+        }
+        if (runLen2 >= 5) score += (runLen2 - 2);
+      }
+      for (var r3 = 0; r3 < size - 1; r3++) {
+        for (var c3 = 0; c3 < size - 1; c3++) {
+          var v3 = m[r3][c3];
+          if (v3 === m[r3][c3+1] && v3 === m[r3+1][c3] && v3 === m[r3+1][c3+1]) score += 3;
+        }
+      }
+      var pat1 = [1,0,1,1,1,0,1,0,0,0,0];
+      var pat2 = [0,0,0,0,1,0,1,1,1,0,1];
+      function matches(line, start, pat) {
+        for (var k = 0; k < pat.length; k++) if (line[start + k] !== pat[k]) return false;
+        return true;
+      }
+      for (var r4 = 0; r4 < size; r4++) {
+        for (var c4 = 0; c4 <= size - 11; c4++) {
+          var rowLine = [];
+          for (var k1 = 0; k1 < 11; k1++) rowLine.push(m[r4][c4 + k1]);
+          if (matches(rowLine, 0, pat1) || matches(rowLine, 0, pat2)) score += 40;
+        }
+      }
+      for (var c5 = 0; c5 < size; c5++) {
+        for (var r5 = 0; r5 <= size - 11; r5++) {
+          var colLine = [];
+          for (var k2 = 0; k2 < 11; k2++) colLine.push(m[r5 + k2][c5]);
+          if (matches(colLine, 0, pat1) || matches(colLine, 0, pat2)) score += 40;
+        }
+      }
+      var dark = 0;
+      for (var r6 = 0; r6 < size; r6++) for (var c6 = 0; c6 < size; c6++) if (m[r6][c6]) dark++;
+      var percent = (dark * 100) / (size * size);
+      var k3 = Math.floor(Math.abs(percent - 50) / 5);
+      score += k3 * 10;
+      return score;
+    }
+
+    this.generate = function (text) {
+      var dataBytes = encodeData(text);
+      var codewords = buildCodewords(dataBytes);
+      var base = buildBaseMatrix();
+      placeData(base, codewords);
+      var bestScore = Infinity, bestMatrix = null;
+      for (var mask = 0; mask < 8; mask++) {
+        var tmp = base.map(function (row) { return row.slice(); });
+        var masked = applyMask(tmp, mask);
+        writeFormat(masked, mask);
+        var s = penalty(masked);
+        if (s < bestScore) { bestScore = s; bestMatrix = masked; }
+      }
+      return { matrix: bestMatrix, size: SIZE };
+    };
+  }
+
+  function drawQR(text) {
+    var canvas = document.getElementById('qrCanvas');
+    if (!canvas) return;
+    var gen = new QRGenerator();
+    var result = gen.generate(text);
+    var matrix = result.matrix;
+    var size = result.size;
+    var quiet = 4;
+    var totalModules = size + quiet * 2;
+    var pxPerModule = Math.floor(canvas.width / totalModules);
+    var offset = Math.floor((canvas.width - pxPerModule * totalModules) / 2);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0b2a4a';
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        if (matrix[r][c] === 1) {
+          ctx.fillRect(
+            offset + (c + quiet) * pxPerModule,
+            offset + (r + quiet) * pxPerModule,
+            pxPerModule,
+            pxPerModule
+          );
+        }
+      }
+    }
+  }
+
+  drawQR(QR_URL);
+
+})();
+</script>
+</body>
+</html>
